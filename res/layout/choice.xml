@@ -1,0 +1,5 @@
+<TextView style="@style/Text.Strong" xmlns:android="http://schemas.android.com/apk/res/android"
+     android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="68dp"
+     android:paddingHorizontal="20dp" android:paddingVertical="12dp" android:gravity="center_vertical"
+     android:drawableEnd="@drawable/go" android:drawablePadding="8dp" android:drawableTint="@color/soft"
+     android:clickable="true" android:focusable="true" android:background="?android:attr/selectableItemBackground" />

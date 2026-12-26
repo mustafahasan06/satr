@@ -1,0 +1,19 @@
+<resources>
+    <color name="ground">#F7F7F4</color>
+    <color name="raised">#FFFFFF</color>
+    <color name="ink">#1B2846</color>
+    <color name="soft">#53607A</color>
+    <color name="line">#DCE0E9</color>
+    <color name="accent">#354F8C</color>
+    <color name="button">#26365E</color>
+    <color name="onbutton">#FFFFFF</color>
+    <color name="field">#79849B</color>
+    <color name="tint">#E8ECF5</color>
+    <color name="danger">#AE3042</color>
+    <color name="pressed">#19374F8C</color>
+    <color name="track_off">#74809A</color>
+    <color name="soft_button">#E9EDFA</color>
+    <color name="cream">#FFFDF8</color>
+    <color name="gold">#F7C979</color>
+    <color name="silk">#19294B</color>
+</resources>

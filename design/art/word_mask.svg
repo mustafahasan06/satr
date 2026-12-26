@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="84" height="28" viewBox="0 0 84 28">
+  <title>Word curtain</title>
+  <defs>
+    <linearGradient id="pleat" gradientUnits="userSpaceOnUse" x1="0" x2="14" y1="0" y2="0" spreadMethod="repeat">
+      <stop offset="0" stop-color="#192443"/>
+      <stop offset=".25" stop-color="#30487B"/>
+      <stop offset=".5" stop-color="#4C66A5"/>
+      <stop offset=".75" stop-color="#32477F"/>
+      <stop offset="1" stop-color="#192443"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#pleat)" d="M0 0H84V28H0Z"/>
+  <path fill="#F3BD66" d="M0 0H84V1.68H0Z"/>
+  <path fill="#E86872" d="M0 22.96H84V25.76H0Z"/>
+</svg>

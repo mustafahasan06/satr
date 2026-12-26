@@ -1,0 +1,13 @@
+<ScrollView style="@style/Page" xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout style="@style/Body">
+        <ImageButton style="@style/Back" android:id="@+id/back" />
+        <ImageView style="@style/Medallion" android:src="@drawable/timer" />
+        <TextView style="@style/Text.Head" android:text="@string/wait_title" android:textAlignment="center"
+             android:gravity="center" />
+        <TextView style="@style/Text.Soft" android:text="@string/wait_text" android:layout_marginTop="6dp"
+             android:textAlignment="center" android:gravity="center" />
+        <LinearLayout style="@style/Group" android:id="@+id/list" android:layout_marginTop="30dp" />
+        <TextView style="@style/Text.Note" android:text="@string/wait_note" android:textAlignment="center" android:gravity="center"
+             android:layout_marginTop="14dp" />
+    </LinearLayout>
+</ScrollView>

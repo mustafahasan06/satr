@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Only for tests. Run build_apk.py first, then: mvn test -->
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>app.satr</groupId><artifactId>satr-test</artifactId><version>1</version>
+  <properties>
+    <maven.compiler.release>17</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+  <repositories><repository><id>google</id><url>https://maven.google.com</url></repository></repositories>
+  <dependencies>
+    <dependency><groupId>junit</groupId><artifactId>junit</artifactId><version>4.13.2</version><scope>test</scope></dependency>
+    <dependency><groupId>org.robolectric</groupId><artifactId>robolectric</artifactId><version>4.16</version><scope>test</scope></dependency>
+    <dependency><groupId>org.robolectric</groupId><artifactId>android-all</artifactId><version>16-robolectric-13921718</version><scope>provided</scope></dependency>
+    <dependency><groupId>androidx.test</groupId><artifactId>monitor</artifactId><version>1.8.0</version><type>aar</type><scope>test</scope>
+      <exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions></dependency>
+    <dependency><groupId>androidx.tracing</groupId><artifactId>tracing</artifactId><version>1.2.0</version><type>aar</type><scope>test</scope>
+      <exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions></dependency>
+  </dependencies>
+  <build>
+    <directory>build/maven</directory>
+    <sourceDirectory>none</sourceDirectory>
+    <outputDirectory>build/classes</outputDirectory>
+    <testSourceDirectory>test</testSourceDirectory>
+    <plugins>
+      <plugin>
+        <!-- Robolectric needs two libraries that only exist in Android's own package format, so unpack them. -->
+        <artifactId>maven-antrun-plugin</artifactId><version>3.1.0</version>
+        <executions><execution><phase>generate-test-resources</phase><goals><goal>run</goal></goals><configuration><target>
+          <unzip src="${androidx.test:monitor:aar}" dest="build/maven/monitor" />
+          <unzip src="${androidx.tracing:tracing:aar}" dest="build/maven/tracing" />
+        </target></configuration></execution></executions>
+      </plugin>
+      <plugin>
+        <artifactId>maven-surefire-plugin</artifactId><version>3.5.2</version>
+        <configuration>
+          <trimStackTrace>true</trimStackTrace>
+          <additionalClasspathElements>
+            <additionalClasspathElement>${project.basedir}/build/maven/monitor/classes.jar</additionalClasspathElement>
+            <additionalClasspathElement>${project.basedir}/build/maven/tracing/classes.jar</additionalClasspathElement>
+            <additionalClasspathElement>${project.basedir}/test</additionalClasspathElement>
+          </additionalClasspathElements>
+          <argLine>-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED</argLine>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

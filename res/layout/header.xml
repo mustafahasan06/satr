@@ -1,0 +1,7 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" style="@style/Row" android:minHeight="56dp">
+    <ImageView android:src="@drawable/art_launcher" android:layout_width="34dp" android:layout_height="34dp"
+        android:layout_marginEnd="8dp" android:importantForAccessibility="no" />
+    <TextView style="@style/Text.Head" android:text="@string/app_name" android:layout_width="0dp"
+        android:layout_weight="1" android:textColor="@color/cream" android:textSize="26sp" />
+    <include layout="@layout/language" />
+</LinearLayout>

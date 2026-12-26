@@ -1,0 +1,194 @@
+<resources>
+    <style name="App" parent="Base">
+        <item name="android:windowBackground">@color/ground</item>
+        <item name="android:textColorPrimary">@color/ink</item>
+        <item name="android:textColorSecondary">@color/soft</item>
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:colorControlNormal">@color/field</item>
+        <item name="android:colorControlHighlight">@color/pressed</item>
+        <item name="android:textViewStyle">@style/Text</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">@bool/light</item>
+        <item name="android:windowLightNavigationBar">@bool/light</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+    <bool name="light">true</bool>
+    <style name="Base" parent="@android:style/Theme.Material.Light.NoActionBar" />
+    <style name="Text" parent="@android:style/Widget.Material.TextView">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@font/text</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:lineSpacingMultiplier">1.06</item>
+        <item name="android:textAlignment">viewStart</item>
+    </style>
+    <style name="Text.Soft">
+        <item name="android:textColor">@color/soft</item>
+    </style>
+    <style name="Text.Note" parent="Text.Soft">
+        <item name="android:textSize">14sp</item>
+    </style>
+    <style name="Text.Strong">
+        <item name="android:fontFamily">@font/strong</item>
+        <item name="android:textSize">17sp</item>
+    </style>
+    <style name="Text.Head" parent="Text.Strong">
+        <item name="android:textSize">@dimen/title_size</item>
+        <item name="android:accessibilityHeading">true</item>
+        <item name="android:lineSpacingMultiplier">1.0</item>
+        <item name="android:letterSpacing">-0.015</item>
+    </style>
+    <style name="Text.Section" parent="Text.Strong">
+        <item name="android:textSize">19sp</item>
+        <item name="android:layout_marginTop">24dp</item>
+        <item name="android:layout_marginBottom">10dp</item>
+        <item name="android:accessibilityHeading">true</item>
+    </style>
+    <style name="Text.Link" parent="Text.Strong">
+        <item name="android:minHeight">52dp</item>
+        <item name="android:paddingVertical">10dp</item>
+        <item name="android:paddingHorizontal">16dp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textAlignment">center</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/accent</item>
+        <item name="android:background">?android:attr/selectableItemBackground</item>
+    </style>
+    <style name="Text.Button" parent="Text.Strong">
+        <item name="android:minHeight">52dp</item>
+        <item name="android:paddingVertical">10dp</item>
+        <item name="android:paddingHorizontal">16dp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textAlignment">center</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:textColor">@color/onbutton</item>
+        <item name="android:background">@drawable/button</item>
+    </style>
+    <style name="Text.Secondary" parent="Text.Button">
+        <item name="android:textColor">@color/accent</item>
+        <item name="android:background">@drawable/subtle</item>
+    </style>
+    <style name="Field" parent="Text">
+        <item name="android:background">@drawable/frame</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingHorizontal">16dp</item>
+        <item name="android:paddingVertical">9dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColorHint">@color/soft</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:focusableInTouchMode">true</item>
+        <item name="android:clickable">true</item>
+        <item name="android:cursorVisible">true</item>
+        <item name="android:importantForAutofill">no</item>
+        <item name="android:saveEnabled">false</item>
+        <item name="android:imeOptions">actionDone|flagNoPersonalizedLearning</item>
+        <item name="android:inputType">text|textNoSuggestions</item>
+    </style>
+    <style name="Key" parent="Text.Strong">
+        <item name="android:gravity">center</item>
+        <item name="android:textAlignment">center</item>
+        <item name="android:textSize">25sp</item>
+    </style>
+    <style name="Page">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:fillViewport">true</item>
+        <item name="android:scrollbars">none</item>
+        <item name="android:overScrollMode">ifContentScrolls</item>
+    </style>
+    <style name="Column">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+    <style name="Masthead" parent="Column">
+        <item name="android:paddingHorizontal">@dimen/gutter</item>
+        <item name="android:paddingTop">12dp</item>
+    </style>
+    <style name="Body" parent="Column">
+        <item name="android:paddingHorizontal">@dimen/gutter</item>
+        <item name="android:paddingTop">10dp</item>
+        <item name="android:paddingBottom">20dp</item>
+    </style>
+    <style name="Row">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:baselineAligned">false</item>
+    </style>
+    <style name="Item" parent="Row">
+        <item name="android:minHeight">64dp</item>
+        <item name="android:paddingHorizontal">16dp</item>
+        <item name="android:paddingVertical">11dp</item>
+        <item name="android:background">?android:attr/selectableItemBackground</item>
+        <item name="android:focusable">true</item>
+        <item name="android:clickable">true</item>
+    </style>
+    <style name="Option" parent="Item">
+        <item name="android:minHeight">98dp</item>
+        <item name="android:paddingVertical">14dp</item>
+        <item name="android:background">?android:attr/selectableItemBackground</item>
+    </style>
+    <style name="Group" parent="Column">
+        <item name="android:background">@drawable/panel</item>
+        <item name="android:clipToOutline">true</item>
+    </style>
+    <style name="Divider">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1dp</item>
+        <item name="android:background">@color/line</item>
+        <item name="android:layout_marginStart">54dp</item>
+        <item name="android:layout_marginEnd">16dp</item>
+    </style>
+    <style name="Glyph">
+        <item name="android:layout_width">23dp</item>
+        <item name="android:layout_height">23dp</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:tint">@color/accent</item>
+        <item name="android:layout_marginEnd">14dp</item>
+    </style>
+    <style name="Arrow">
+        <item name="android:layout_width">20dp</item>
+        <item name="android:layout_height">20dp</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:src">@drawable/go</item>
+        <item name="android:tint">@color/soft</item>
+        <item name="android:layout_marginStart">8dp</item>
+    </style>
+    <style name="Tap">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:scaleType">center</item>
+        <item name="android:background">?android:attr/selectableItemBackgroundBorderless</item>
+    </style>
+    <style name="Back" parent="Tap">
+        <item name="android:layout_marginStart">-12dp</item>
+        <item name="android:src">@drawable/back</item>
+        <item name="android:contentDescription">@string/back</item>
+        <item name="android:layout_marginBottom">10dp</item>
+    </style>
+    <style name="Medallion">
+        <item name="android:layout_width">60dp</item>
+        <item name="android:layout_height">60dp</item>
+        <item name="android:layout_gravity">center_horizontal</item>
+        <item name="android:layout_marginBottom">14dp</item>
+        <item name="android:background">@drawable/tint</item>
+        <item name="android:tint">@color/accent</item>
+        <item name="android:padding">16dp</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+    <style name="Gap">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">20dp</item>
+        <item name="android:layout_weight">1</item>
+    </style>
+</resources>

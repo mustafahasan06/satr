@@ -1,0 +1,20 @@
+<ScrollView style="@style/Page" xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout style="@style/Body" android:id="@+id/content" android:gravity="center_horizontal" android:paddingTop="36dp">
+        <ImageView style="@style/Medallion" android:id="@+id/gate_icon" android:src="@drawable/lock" />
+        <TextView style="@style/Text.Head" android:id="@+id/title" android:textAlignment="center" android:gravity="center" />
+        <TextView style="@style/Text.Soft" android:id="@+id/text" android:textAlignment="center" android:gravity="center"
+             android:layout_marginTop="6dp" android:accessibilityLiveRegion="polite" />
+        <app.satr.Pad android:id="@+id/pad" android:layout_width="match_parent" android:layout_height="wrap_content"
+             android:layout_marginTop="28dp" />
+        <TextView style="@style/Text.Head" android:id="@+id/time" android:textAlignment="center" android:gravity="center"
+             android:layout_marginTop="40dp" android:textDirection="ltr" android:maxLines="1" android:autoSizeTextType="uniform"
+             android:autoSizeMinTextSize="24sp" android:autoSizeMaxTextSize="54sp" android:layout_height="96dp"
+             android:visibility="gone" />
+        <Space style="@style/Gap" />
+        <Button style="@style/Text.Button" android:id="@+id/start" android:text="@string/start_wait"
+             android:layout_marginTop="12dp" android:visibility="gone" />
+        <Button style="@style/Text.Button" android:id="@+id/keep" android:text="@string/keep" android:layout_marginTop="12dp"
+             android:visibility="gone" />
+        <Button style="@style/Text.Secondary" android:id="@+id/back" android:text="@string/back" android:layout_marginTop="12dp" />
+    </LinearLayout>
+</ScrollView>

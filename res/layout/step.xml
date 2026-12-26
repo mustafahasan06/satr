@@ -1,0 +1,19 @@
+<LinearLayout style="@style/Group" xmlns:android="http://schemas.android.com/apk/res/android"
+     android:layout_marginTop="12dp" android:padding="16dp">
+    <LinearLayout style="@style/Row">
+        <ImageView style="@style/Glyph" android:id="@+id/step_icon" android:src="@drawable/access" />
+        <TextView style="@style/Text.Strong" android:id="@+id/title" android:layout_width="0dp" android:layout_weight="1" />
+        <ImageView style="@style/Glyph" android:id="@+id/done" android:src="@drawable/check_circle" android:layout_marginEnd="0dp"
+             android:contentDescription="@string/done" android:importantForAccessibility="yes" />
+    </LinearLayout>
+    <TextView style="@style/Text.Soft" android:id="@+id/text" android:textSize="15sp" android:layout_marginTop="8dp" />
+    <Button style="@style/Text.Button" android:id="@+id/button" android:visibility="gone" android:layout_marginTop="12dp" />
+    <Button style="@style/Text.Link" android:id="@+id/help" android:text="@string/step_restricted"
+         android:layout_marginTop="4dp" android:visibility="gone" android:paddingHorizontal="0dp" android:minHeight="48dp"
+         android:textSize="15sp" />
+    <LinearLayout style="@style/Column" android:id="@+id/instructions" android:visibility="gone">
+        <TextView style="@style/Text.Note" android:text="@string/restricted_detail" />
+        <Button style="@style/Text.Secondary" android:id="@+id/app_info" android:text="@string/app_info"
+             android:layout_marginTop="12dp" />
+    </LinearLayout>
+</LinearLayout>

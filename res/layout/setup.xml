@@ -1,0 +1,10 @@
+<ScrollView style="@style/Page" xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout style="@style/Body">
+        <ImageButton style="@style/Back" android:id="@+id/back" android:visibility="gone" />
+        <TextView style="@style/Text.Head" android:id="@+id/title" android:text="@string/setup_title"
+             android:layout_marginTop="14dp" />
+        <TextView style="@style/Text.Soft" android:id="@+id/text" android:layout_marginTop="6dp" />
+        <LinearLayout style="@style/Column" android:id="@+id/list" android:layout_marginTop="10dp" />
+        <Button style="@style/Text.Link" android:id="@+id/finish" android:text="@string/later" android:layout_marginTop="12dp" />
+    </LinearLayout>
+</ScrollView>

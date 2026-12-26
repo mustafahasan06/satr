@@ -1,0 +1,19 @@
+<ScrollView style="@style/Page" xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout style="@style/Body">
+        <ImageButton style="@style/Back" android:id="@+id/back" />
+        <ImageView style="@style/Medallion" android:src="@drawable/trial" />
+        <TextView style="@style/Text.Head" android:text="@string/try_title" android:textAlignment="center" android:gravity="center" />
+        <TextView style="@style/Text.Soft" android:text="@string/try_text" android:layout_marginTop="6dp"
+             android:textAlignment="center" android:gravity="center" />
+        <TextView style="@style/Text.Section" android:text="@string/try_label" android:labelFor="@+id/try_field" />
+        <EditText style="@style/Field" android:id="@+id/try_field" android:hint="@string/try_hint" android:maxLength="240"
+             android:singleLine="false" android:inputType="textMultiLine|textNoSuggestions" android:minLines="2"
+             android:maxLines="5" android:gravity="top|start" android:textDirection="firstStrong" />
+        <TextView style="@style/Text.Section" android:text="@string/preview" />
+        <TextView style="@style/Text" android:id="@+id/result" android:background="@drawable/active" android:padding="20dp"
+             android:minHeight="96dp" android:gravity="center_vertical" android:textDirection="firstStrong"
+             android:accessibilityLiveRegion="polite" />
+        <TextView style="@style/Text.Note" android:text="@string/preview_private" android:textAlignment="center"
+             android:gravity="center" android:layout_marginTop="14dp" />
+    </LinearLayout>
+</ScrollView>

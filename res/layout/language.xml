@@ -1,0 +1,5 @@
+<Button xmlns:android="http://schemas.android.com/apk/res/android" style="@style/Text.Link" android:id="@+id/language"
+    android:layout_width="wrap_content" android:layout_gravity="end" android:minHeight="48dp"
+    android:text="@string/language" android:textColor="@color/cream" android:background="@drawable/language"
+    android:paddingHorizontal="12dp" android:drawableStart="@drawable/globe" android:drawableTint="@color/cream"
+    android:drawablePadding="8dp" android:textSize="15sp" android:contentDescription="@string/language_label" />

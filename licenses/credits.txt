@@ -1,0 +1,25 @@
+Sater.ttf is built by https://github.com/mustafahasan06/satr-font
+
+Method, English rules and word lists: Childsafe by Harpal Jadeja, MIT (Childsafe-MIT.txt)
+https://github.com/therealharpaljadeja/childsafe
+
+Letters: Vazirmatn, SIL Open Font License 1.1 (OFL.txt)
+https://github.com/rastikerdar/vazirmatn
+
+Word lists: based in part on LDNOOBW by Shutterstock and contributors, CC BY 4.0, with changes
+https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words
+https://creativecommons.org/licenses/by/4.0/
+Single words also from these lists and datasets:
+https://github.com/IEvangelist/profanity-filter (MIT)
+https://github.com/Salem-qahtani/arabic-profanity (MIT)
+https://github.com/karam-fikre/iraqi-dialect-bad-words (MIT)
+https://github.com/ASammour/bad-words-AR (MIT)
+https://github.com/AhmedRedaAmin/ArabicSlangProfanity (MIT)
+https://doi.org/10.5281/zenodo.19048126 (MAGHREB-HOF, CC BY 4.0)
+https://github.com/ismailateam/-SudaHate-Sudanese-Hate-Speech-and-Abusive-Dataset (CC0)
+https://github.com/Hala-Mulki/L-HSAB-First-Arabic-Levantine-HateSpeech-Dataset
+https://github.com/Hala-Mulki/T-HSAB-A-Tunisian-Hate-Speech-and-Abusive-Dataset
+https://en.wiktionary.org/wiki/Category:Arabic_vulgarities
+
+Fonts of the app's own screens, all SIL Open Font License 1.1, reduced to the letters the app needs:
+Satr Text, a renamed copy of IBM Plex Sans Arabic (OFL-SatrText.txt) https://github.com/IBM/plex

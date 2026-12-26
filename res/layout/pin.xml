@@ -1,0 +1,15 @@
+<ScrollView style="@style/Page" xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout style="@style/Body">
+        <ImageButton style="@style/Back" android:id="@+id/back" />
+        <ImageView style="@style/Medallion" android:src="@drawable/lock" />
+        <TextView style="@style/Text.Head" android:id="@+id/title" android:textAlignment="center" android:gravity="center" />
+        <TextView style="@style/Text.Soft" android:id="@+id/text" android:textAlignment="center" android:gravity="center"
+             android:layout_marginTop="6dp" android:accessibilityLiveRegion="polite" />
+        <app.satr.Pad android:id="@+id/pad" android:layout_width="match_parent" android:layout_height="wrap_content"
+             android:layout_marginTop="28dp" />
+        <Space style="@style/Gap" />
+        <TextView style="@style/Text.Note" android:text="@string/pin_note" android:textAlignment="center" android:gravity="center"
+             android:layout_marginTop="14dp" />
+        <Button style="@style/Text.Button" android:id="@+id/next" android:text="@string/next" android:layout_marginTop="12dp" />
+    </LinearLayout>
+</ScrollView>

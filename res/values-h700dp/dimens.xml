@@ -1,0 +1,4 @@
+<resources>
+    <dimen name="scene">280dp</dimen>
+    <dimen name="key_height">62dp</dimen>
+</resources>

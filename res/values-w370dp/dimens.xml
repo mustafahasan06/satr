@@ -1,0 +1,4 @@
+<resources>
+    <dimen name="gutter">22dp</dimen>
+    <dimen name="title_size">30sp</dimen>
+</resources>

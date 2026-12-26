@@ -1,0 +1,82 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" style="@style/Page">
+    <LinearLayout style="@style/Column">
+        <LinearLayout style="@style/Masthead" android:id="@+id/curtain" android:background="@drawable/art_active" android:paddingBottom="46dp">
+            <include layout="@layout/header" />
+            <LinearLayout style="@style/Column" android:id="@+id/on" android:layout_marginTop="18dp">
+                <TextView style="@style/Text.Strong" android:textColor="@color/cream" android:text="@string/on"
+                    android:drawableStart="@drawable/check_circle" android:drawableTint="@color/gold" android:drawablePadding="10dp"
+                    android:gravity="center_vertical" android:accessibilityHeading="true" android:textSize="20sp" />
+                <LinearLayout style="@style/Row" android:layout_marginTop="4dp">
+                    <TextView style="@style/Text.Strong" android:id="@+id/count" android:layout_width="wrap_content"
+                        android:textSize="44sp" android:textColor="@color/cream" android:includeFontPadding="false" />
+                    <TextView style="@style/Text" android:id="@+id/count_text" android:layout_marginStart="12dp"
+                        android:layout_width="0dp" android:layout_weight="1" android:textColor="@color/cream" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout style="@style/Body" android:layout_height="0dp" android:layout_weight="1" android:paddingTop="0dp">
+            <LinearLayout style="@style/Column" android:id="@+id/off" android:visibility="gone" android:layout_marginTop="10dp">
+                <TextView style="@style/Text.Head" android:text="@string/off" android:textSize="24sp" />
+                <TextView style="@style/Text.Soft" android:id="@+id/off_text" android:layout_marginTop="3dp" />
+                <Button style="@style/Text.Button" android:id="@+id/turn_on" android:text="@string/turn_on" android:layout_marginTop="14dp" />
+            </LinearLayout>
+            <TextView style="@style/Text.Section" android:text="@string/filters" />
+            <LinearLayout style="@style/Group">
+                <LinearLayout style="@style/Item" android:id="@+id/words">
+                    <ImageView style="@style/Glyph" android:src="@drawable/words" />
+                    <TextView style="@style/Text.Strong" android:text="@string/words" android:layout_width="0dp" android:layout_weight="1" />
+                    <TextView style="@style/Text.Soft" android:id="@+id/words_count" android:layout_width="wrap_content" />
+                    <ImageView style="@style/Arrow" />
+                </LinearLayout>
+                <View style="@style/Divider" />
+                <LinearLayout style="@style/Row" android:id="@+id/strict_row" android:paddingHorizontal="16dp"
+                     android:paddingVertical="12dp" android:minHeight="72dp">
+                    <ImageView style="@style/Glyph" android:src="@drawable/filters" />
+                    <LinearLayout style="@style/Column" android:layout_width="0dp" android:layout_weight="1">
+                        <TextView style="@style/Text.Strong" android:text="@string/strict" android:labelFor="@+id/strict" />
+                        <TextView style="@style/Text.Note" android:text="@string/strict_text" android:layout_marginTop="2dp" />
+                    </LinearLayout>
+                    <Switch android:id="@+id/strict" android:layout_width="wrap_content" android:layout_height="48dp"
+                         android:layout_marginStart="10dp" android:splitTrack="false" android:switchMinWidth="52dp" android:thumb="@drawable/thumb"
+                         android:track="@drawable/track" android:thumbTint="@null" android:trackTint="@null" />
+                </LinearLayout>
+                <View style="@style/Divider" />
+                <LinearLayout style="@style/Item" android:id="@+id/try_it">
+                    <ImageView style="@style/Glyph" android:src="@drawable/trial" />
+                    <TextView style="@style/Text.Strong" android:text="@string/try_it" android:layout_width="0dp" android:layout_weight="1" />
+                    <ImageView style="@style/Arrow" />
+                </LinearLayout>
+            </LinearLayout>
+            <TextView style="@style/Text.Section" android:text="@string/settings" />
+            <LinearLayout style="@style/Group">
+                <LinearLayout style="@style/Item" android:id="@+id/lock">
+                    <ImageView style="@style/Glyph" android:src="@drawable/lock" />
+                    <LinearLayout style="@style/Column" android:layout_width="0dp" android:layout_weight="1">
+                        <TextView style="@style/Text.Strong" android:text="@string/lock" />
+                        <TextView style="@style/Text.Note" android:id="@+id/lock_kind" />
+                    </LinearLayout>
+                    <ImageView style="@style/Arrow" />
+                </LinearLayout>
+                <View style="@style/Divider" />
+                <LinearLayout style="@style/Item" android:id="@+id/help">
+                    <ImageView style="@style/Glyph" android:src="@drawable/help" />
+                    <TextView style="@style/Text.Strong" android:text="@string/help" android:layout_width="0dp" android:layout_weight="1" />
+                    <ImageView style="@style/Arrow" />
+                </LinearLayout>
+                <View style="@style/Divider" />
+                <LinearLayout style="@style/Item" android:id="@+id/about">
+                    <ImageView style="@style/Glyph" android:src="@drawable/about" />
+                    <TextView style="@style/Text.Strong" android:text="@string/about" android:layout_width="0dp" android:layout_weight="1" />
+                    <ImageView style="@style/Arrow" />
+                </LinearLayout>
+            </LinearLayout>
+            <Space style="@style/Gap" android:layout_height="8dp" />
+            <LinearLayout style="@style/Row" android:id="@+id/offline_note" android:gravity="center" android:layout_marginTop="10dp">
+                <ImageView style="@style/Glyph" android:src="@drawable/lock" android:layout_width="16dp" android:layout_height="16dp"
+                     android:tint="@color/soft" android:layout_marginEnd="7dp" />
+                <TextView style="@style/Text.Note" android:text="@string/offline" android:layout_width="wrap_content"
+                     android:textAlignment="center" android:gravity="center" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

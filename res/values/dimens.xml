@@ -1,0 +1,6 @@
+<resources>
+    <dimen name="gutter">16dp</dimen>
+    <dimen name="scene">218dp</dimen>
+    <dimen name="title_size">26sp</dimen>
+    <dimen name="key_height">54dp</dimen>
+</resources>

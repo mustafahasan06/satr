@@ -1,0 +1,8 @@
+<ScrollView style="@style/Page" xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout style="@style/Body">
+        <ImageButton style="@style/Back" android:id="@+id/back" />
+        <TextView style="@style/Text.Head" android:id="@+id/title" />
+        <TextView style="@style/Text" android:id="@+id/text" android:layout_marginTop="18dp" android:lineSpacingMultiplier="1.16" />
+        <Button style="@style/Text.Secondary" android:id="@+id/code" android:text="@string/code" android:layout_marginTop="12dp" />
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,10 @@
+<LinearLayout style="@style/Row" xmlns:android="http://schemas.android.com/apk/res/android"
+     android:paddingHorizontal="10dp" android:paddingVertical="8dp">
+    <TextView style="@style/Text.Strong" android:id="@+id/word" android:layout_width="0dp" android:layout_weight="1"
+         android:gravity="center_vertical" android:breakStrategy="simple" android:minHeight="48dp"
+         android:paddingHorizontal="10dp" android:paddingVertical="4dp"
+         android:background="?android:attr/selectableItemBackground" android:drawableStart="@drawable/show_word"
+         android:drawablePadding="12dp" android:drawableTint="@color/accent" android:clickable="true" android:focusable="true" />
+    <ImageButton style="@style/Tap" android:id="@+id/delete" android:contentDescription="@string/delete"
+         android:src="@drawable/remove" android:tint="@color/danger" />
+</LinearLayout>

@@ -1,0 +1,30 @@
+<ScrollView style="@style/Page" xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout style="@style/Body">
+        <ImageButton style="@style/Back" android:id="@+id/back" />
+        <TextView style="@style/Text.Head" android:text="@string/words" />
+        <TextView style="@style/Text.Soft" android:text="@string/words_text" android:layout_marginTop="6dp" />
+        <TextView style="@style/Text.Strong" android:text="@string/word_hint" android:labelFor="@+id/field"
+             android:layout_marginTop="22dp" />
+        <LinearLayout style="@style/Row" android:layout_marginTop="8dp">
+            <EditText style="@style/Field" android:id="@+id/field" android:hint="@string/word_hint" android:layout_width="0dp"
+                 android:layout_weight="1" android:maxLength="60" />
+            <Button style="@style/Text.Button" android:id="@+id/add" android:text="@string/add" android:layout_marginTop="0dp"
+                 android:layout_width="wrap_content" android:layout_marginStart="10dp" android:minWidth="76dp" android:minHeight="56dp" />
+        </LinearLayout>
+        <LinearLayout style="@style/Group" android:id="@+id/list" android:layout_marginTop="22dp" />
+        <LinearLayout style="@style/Column" android:id="@+id/empty" android:layout_marginTop="56dp">
+            <ImageView style="@style/Medallion" android:src="@drawable/words" />
+            <TextView style="@style/Text.Strong" android:text="@string/empty_title" android:textAlignment="center"
+                 android:gravity="center" />
+            <TextView style="@style/Text.Note" android:text="@string/empty_text" android:textAlignment="center"
+                 android:gravity="center" android:layout_marginTop="14dp" />
+        </LinearLayout>
+        <Space style="@style/Gap" />
+        <LinearLayout style="@style/Row" android:gravity="center" android:layout_marginTop="12dp">
+            <ImageView style="@style/Glyph" android:src="@drawable/lock" android:layout_width="16dp" android:layout_height="16dp"
+                 android:tint="@color/soft" android:layout_marginEnd="7dp" />
+            <TextView style="@style/Text.Note" android:text="@string/words_note" android:layout_width="wrap_content"
+                 android:textAlignment="center" android:gravity="center" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
