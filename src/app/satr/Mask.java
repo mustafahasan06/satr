@@ -14,12 +14,18 @@ final class Mask extends ReplacementSpan {
             new int[] {0xFF192443, 0xFF30487B, 0xFF4C66A5, 0xFF32477F, 0xFF192443},
             null, Shader.TileMode.REPEAT);
 
+    static final int MAX_FOLDS = 24;
+
+    static int folds(float width, float height) {
+        return Math.max(2, Math.min(MAX_FOLDS, Math.round(width * 2 / height)));
+    }
+
     static void draw(Canvas canvas, float l, float t, float r, float b, Paint paint) {
         if (r <= l || b <= t) return;
         int saved = paint.getColor();
         Paint.Style style = paint.getStyle();
         Shader shader = paint.getShader();
-        int folds = Math.max(2, Math.min(24, Math.round((r - l) * 2 / (b - t))));
+        int folds = folds(r - l, b - t);
         int save = canvas.save();
         canvas.translate(l, t);
         canvas.scale((r - l) / folds, b - t);

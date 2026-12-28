@@ -32,10 +32,14 @@ import org.robolectric.shadows.*;
 public class SatrTest {
     static final Map<AccessibilityNodeInfo, View> VIEWS = Collections.synchronizedMap(new IdentityHashMap<>());
 
+    // Android answers both clients on the other app's UI thread. Robolectric calls this
+    // shadow directly on the requesting threads, so serialize access to the real views.
     static AccessibilityNodeInfo node(View v) {
-        AccessibilityNodeInfo n = v.createAccessibilityNodeInfo();
-        VIEWS.put(n, v);
-        return n;
+        synchronized (VIEWS) {
+            AccessibilityNodeInfo n = v.createAccessibilityNodeInfo();
+            VIEWS.put(n, v);
+            return n;
+        }
     }
 
     /** Answers like another app would: from its real views. */
@@ -44,10 +48,15 @@ public class SatrTest {
         @RealObject AccessibilityNodeInfo real;
         @Implementation protected int getChildCount() { return VIEWS.get(real) instanceof ViewGroup g ? g.getChildCount() : 0; }
         @Implementation protected AccessibilityNodeInfo getChild(int i) { return node(((ViewGroup) VIEWS.get(real)).getChildAt(i)); }
-        @Implementation protected boolean refresh() { VIEWS.get(real).onInitializeAccessibilityNodeInfo(real); return true; }
+        @Implementation protected boolean refresh() {
+            synchronized (VIEWS) { VIEWS.get(real).onInitializeAccessibilityNodeInfo(real); }
+            return true;
+        }
         @Implementation protected boolean refreshWithExtraData(String key, Bundle args) {
-            refresh();
-            VIEWS.get(real).addExtraDataToAccessibilityNodeInfo(real, key, args);
+            synchronized (VIEWS) {
+                refresh();
+                VIEWS.get(real).addExtraDataToAccessibilityNodeInfo(real, key, args);
+            }
             Parcel p = Parcel.obtain();  // between real apps the answer travels as bytes, which changes its Java type
             p.writeBundle(real.getExtras());
             p.setDataPosition(0);
@@ -62,6 +71,7 @@ public class SatrTest {
     public static class Window extends ShadowAccessibilityWindowInfo {
         View root; Region region = new Region();
         @Implementation protected AccessibilityNodeInfo getRoot(int flags) {
+            if (root == null) return null;
             AccessibilityNodeInfo info = node(root);
             if (!(root.getContext() instanceof MainActivity)) info.setPackageName("test.other.app");
             return info;
@@ -553,6 +563,7 @@ public class SatrTest {
 
     static void settle(SatrService s) {
         shadowOf(s.thread.getLooper()).idleFor(java.time.Duration.ofMillis(600));
+        shadowOf(s.trackingThread.getLooper()).idleFor(java.time.Duration.ofMillis(600));
         shadowOf(android.os.Looper.getMainLooper()).idle();
     }
 

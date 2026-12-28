@@ -2,18 +2,18 @@ package app.satr;
 
 import android.content.Context;
 import android.graphics.Paint;
-import java.io.IOException;
-import java.io.InputStream;
 import android.graphics.Typeface;
 import android.graphics.fonts.Font;
 import android.graphics.fonts.FontFamily;
 import android.graphics.text.PositionedGlyphs;
 import android.graphics.text.TextRunShaper;
 import android.util.LruCache;
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.Arrays;
 import java.util.Map;
 import java.util.TreeMap;
 import java.util.regex.Pattern;
-import java.util.stream.IntStream;
 
 /**
  * Finds swear words by shaping text with Sater.ttf and looking for its bar glyphs, so the font and
@@ -25,6 +25,7 @@ final class Matcher {
             "(?<![^\\s\u00a0])[^\\s\u00a0](?:[ \u00a0][^\\s\u00a0]){2,}(?![^\\s\u00a0])|[^\\s\u00a0]+");
     private static final Pattern INVISIBLE = Pattern.compile("[\\p{Cf}\\s\u00a0]+");
     private static final int BARS = 6;  // cs.start, cs.mid, cs.end, ar.start, ar.mid, ar.end
+    private static final int[] EMPTY = {};
 
     private final Paint paint = new Paint();
     private final LruCache<String, Boolean> known = new LruCache<>(8000);
@@ -44,7 +45,7 @@ final class Matcher {
         } catch (IOException e) { throw new IllegalStateException(e); }
     }
 
-    void clearCache() { known.evictAll(); }
+    void clearCache() { known.evictAll(); rules.clearCache(); }
 
     Matcher(Font font, Rules rules) {
         satr = font;
@@ -57,25 +58,33 @@ final class Matcher {
 
     /** Start and end of every word to cover, one after the other. */
     int[] find(CharSequence text) {
+        if (text.length() == 0) return EMPTY;
         TreeMap<Integer, Integer> found = new TreeMap<>();
         rules.find(text, (from, to) -> found.merge(from, to, Math::max));
         for (java.util.regex.Matcher m = WORDS.matcher(text); m.find(); ) {
-            String word = INVISIBLE.matcher(m.group()).replaceAll("");
-            Boolean bad = known.get(word);
-            if (bad == null) known.put(word, bad = hidden(word));
-            if (bad) found.merge(m.start(), m.end(), Math::max);
+            if (covered(m.group())) found.merge(m.start(), m.end(), Math::max);
         }
-        IntStream.Builder all = IntStream.builder();
-        int from = -1, to = -1;
+        if (found.isEmpty()) return EMPTY;
+        int[] all = new int[found.size() * 2];
+        int n = 0;
         for (Map.Entry<Integer, Integer> f : found.entrySet()) {  // join the ones that overlap
-            if (f.getKey() >= to) {
-                if (to >= 0) all.add(from).add(to);
-                from = f.getKey();
-            }
-            to = Math.max(to, f.getValue());
+            if (n == 0 || f.getKey() >= all[n - 1]) {
+                all[n++] = f.getKey();
+                all[n++] = f.getValue();
+            } else all[n - 1] = Math.max(all[n - 1], f.getValue());
         }
-        if (to >= 0) all.add(from).add(to);
-        return all.build().toArray();
+        return n == all.length ? all : Arrays.copyOf(all, n);
+    }
+
+    private boolean covered(String token) {
+        // Most words repeat while scrolling. Only run the invisible-character regex on a cache miss.
+        Boolean bad = known.get(token);
+        if (bad != null) return bad;
+        String word = INVISIBLE.matcher(token).replaceAll("");
+        if (!word.equals(token) && (bad = known.get(word)) != null) return bad;
+        boolean result = hidden(word);
+        if (word.length() <= Rules.MAX_CACHED_WORD) known.put(word, result);
+        return result;
     }
 
     private boolean hidden(String word) {

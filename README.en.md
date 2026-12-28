@@ -1,6 +1,6 @@
 # Sater (ساتر)
 
-[Download the Android APK](https://github.com/mustafahasan06/satr/releases/download/v0.3.0/Sater.apk) · [Design kit](https://github.com/mustafahasan06/satr/releases/download/v0.3.0/Sater-Design.zip) · [العربية](README.md)
+[Download the Android APK](https://github.com/mustafahasan06/satr/releases/download/v0.3.4/Sater.apk) · [Design kit](https://github.com/mustafahasan06/satr/releases/download/v0.3.0/Sater-Design.zip) · [العربية](README.md)
 
 Sater covers swear words with a small curtain in supported Android apps. Parents can set up a child’s phone, and anyone can use it on their own. The interface switches between Arabic and English. Both languages and Arabic written in Latin letters are filtered together.
 
@@ -8,7 +8,7 @@ Sater covers swear words with a small curtain in supported Android apps. Parents
 
 <img src="docs/bars.png" width="500" alt="Swear words covered in Arabic and English text">
 
-**Prototype for Android 13 and newer.** Tested with Robolectric and Android 16 text rendering. This build has not been tested on a physical phone.
+**Prototype for Android 13 and newer.** Tested with Robolectric and on an Android 16 emulator. This build has not been tested on a physical phone.
 
 ## What it does
 
@@ -32,7 +32,7 @@ Sater uses Android's Accessibility permission to read the text on the screen. Th
 
 Needs Android 13 or newer.
 
-1. Download [Sater.apk](https://github.com/mustafahasan06/satr/releases/download/v0.3.0/Sater.apk) and open it on your phone.
+1. Download [Sater.apk](https://github.com/mustafahasan06/satr/releases/download/v0.3.4/Sater.apk) and open it on your phone.
 2. Open Sater and follow the steps. It asks you to turn it on in the accessibility settings.
 3. If Android says "Restricted setting", tap **Open app info** in Sater, allow restricted settings (in the ⋮ menu or at the bottom
    of the page), then go back and turn it on. This may be needed again after an update.
@@ -41,7 +41,7 @@ Needs Android 13 or newer.
 ## What it can't do
 
 - It can't cover text inside pictures and videos, or anything spoken.
-- A word can show for a moment before its strip appears.
+- Words can show briefly during fast swipes or when an app takes time to report their text or position.
 - It covers a whole text box when an app does not say where its letters are.
 - A strip can appear in an empty place when another page with a swear word lies behind the one you see.
 - The PIN makes it hard to turn Sater off, not impossible: safe mode or a computer gets around it. It works best together with a good talk.
@@ -65,6 +65,14 @@ mvn test
 ```
 
 The tests save a picture of every screen in `build/screens`.
+
+Sater tracks known words independently of scans for new ones. A black strip follows the word while scrolling. It shares up to one extra line of coverage between the previous and current positions, or up to three during a sustained fast fling. The curtain returns when scrolling stops.
+
+For one or two tracked rows in motion, Sater targets an 8 ms polling interval and backs off at rest. The other app's response time still affects how soon the word is covered. Sater moves up to four prepainted masks using `SurfaceControl`. It draws additional masks on the overlay canvas and uses that same fallback when child surfaces are unavailable.
+
+To catch a quick reversal, Sater keeps up to two recently hidden, non-editable rows in memory for up to 2.5 seconds. It checks their visibility and text again before drawing. Changing pages or switching off the screen clears them.
+
+`TrackingTest` replays vertical offsets from a screen recording with discovery paused. To time drawing alone, run `mvn test "-Dsater.benchmark=true"`. This benchmark excludes the time other apps take to reply on a phone.
 
 The first build also makes your own signing key in the folder `.satr` in your home folder. Android refuses an update signed with
 another key, so your own build cannot replace the released app without uninstalling it first.
